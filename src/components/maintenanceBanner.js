@@ -14,7 +14,7 @@ function formatLocal(isoString, timeZone) {
   })
 }
 
-/** Show banner from N days before start until end has passed. */
+/** A missing end keeps an enabled maintenance notice visible until explicitly closed. */
 function shouldShowBanner(now, startMs, endMs, announceDaysBefore) {
   const windowMs = announceDaysBefore * 24 * 60 * 60 * 1000
   return now < endMs && now > startMs - windowMs
@@ -29,7 +29,7 @@ export default function MaintenanceBanner() {
 
   const now = Date.now()
   const startMs = new Date(m.start).getTime()
-  const endMs = new Date(m.end).getTime()
+  const endMs = m.end ? new Date(m.end).getTime() : Infinity
 
   if (!shouldShowBanner(now, startMs, endMs, announceDays)) return null
 
@@ -84,10 +84,12 @@ export default function MaintenanceBanner() {
         </div>
         <div>
           <span className="opacity-75">End: </span>
-          <span className="font-semibold">{formatLocal(m.end, tz)}</span>
+          <span className="font-semibold">
+            {m.end ? formatLocal(m.end, tz) : 'Noch keine verlässliche Endzeit / No confirmed completion time'}
+          </span>
         </div>
         <p className="text-xs opacity-60 pt-1" style={{ color: '#fcd34d' }}>
-          Local times ({tz}; Apr = MESZ / CEST, UTC+2)
+          Local times ({tz})
         </p>
       </div>
 
