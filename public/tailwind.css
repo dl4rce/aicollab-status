@@ -19,9 +19,14 @@
 
 @layer components {
   .card {
-    @apply p-4 bg-gray-800 border border-gray-700 shadow-lg rounded-xl p-4 mb-3;
+    @apply relative z-10 p-4 bg-gray-800 border border-gray-700 shadow-lg rounded-xl p-4 mb-3;
     background: linear-gradient(135deg, rgba(30, 27, 75, 0.4), rgba(17, 24, 39, 0.8));
     backdrop-filter: blur(8px);
+  }
+
+  /* Raise card above siblings when tooltip is hovered so overlay is not clipped */
+  .card:has(.tooltip:hover) {
+    @apply z-50;
   }
 
   .pill {
@@ -29,8 +34,7 @@
   }
 
   .histogram {
-    @apply h-6 w-full mx-auto;
-    overflow: visible;
+    @apply h-6 w-full mx-auto overflow-visible;
   }
 
   .hitbox {
