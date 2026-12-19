@@ -41,7 +41,7 @@ const rq = createRequire(path.join(root, 'package.json'));
   assert.equal(headers['content-encoding'], 'gzip');
   assert.equal(require('node:zlib').gunzipSync(Buffer.concat(chunks)).toString(), 'isolated gzip fixture'); checks += 2;
   const yaml = rq('js-yaml'); assert.deepEqual(yaml.load('fixture:\n  enabled: true\n  count: 3'), { fixture: { enabled: true, count: 3 } });
-  assert.deepEqual(rq('brace-expansion')('x{1..3}'), ['x1', 'x2', 'x3']);
+  assert.deepEqual(rq('brace-expansion').expand('x{1..3}'), ['x1', 'x2', 'x3']);
   const uri = rq('fast-uri'); assert.equal(uri.parse('https://example.invalid/a?b=1').host, 'example.invalid');
   assert.equal(uri.resolve('https://example.invalid/a/', '../b'), 'https://example.invalid/b');
   const Ajv = createRequire(rq.resolve('schema-utils/package.json'))('ajv');
