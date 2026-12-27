@@ -51,7 +51,8 @@
     "glob": "14.0.6"
   },
   "resolutions": {
-    "postcss-selector-parser": "7.1.6",
+    "postcss-selector-parser": "7.1.8",
+    "**/css-select/domutils": "4.1.0",
     "postcss": "^8.5.23",
     "qs": "6.17.2",
     "serialize-javascript": "^7.1.3",

@@ -12,7 +12,7 @@ const webpack = require(require.resolve('webpack', { paths: [require.resolve('fl
 const OptimizeCSS = require('css-minimizer-webpack-plugin');
 
 (async () => {
-  assert.equal(require('postcss-selector-parser/package.json').version, '7.1.6');
+  assert.equal(require('postcss-selector-parser/package.json').version, '7.1.8');
   assert.equal(typeof optimize, 'function');
   assert.equal(require('css-minimizer-webpack-plugin/package.json').version, '7.0.4');
   const selectors = ['.foo:hover > a[href="x"]', '#id:not(.disabled)', '.sm\\:flex::before', '[data-v="a b"]', ':is(.a,.b) > *', '.a + .b ~ span', ':root', 'svg|a'];
@@ -33,6 +33,8 @@ const OptimizeCSS = require('css-minimizer-webpack-plugin');
   assert(performance.now() - started < 5000, 'flat selector parsing regressed');
   assert.throws(() => parser().processSync(':not('.repeat(1000) + '.x' + ')'.repeat(1000)));
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path fill="red" d="M0 0h10v10H0z"/></svg>';
+  const styled = optimize('<svg><style>g > path {fill:red}</style><g><path d="M0 0h5v5z"/></g></svg>', { plugins: ['inlineStyles'] });
+  assert.match(styled.data, /<path[^>]*style="fill:red"/);
   const optimized = optimize(svg);
   assert.equal(typeof optimized.data, 'string');
   assert.match(optimized.data, /<svg/); assert.match(optimized.data, /viewBox="0 0 10 10"/);
